@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduUz - Online Kurslar</title>
+  <link rel="stylesheet" href="edu.css">
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-logo">EduUz</div>
+    <div class="nav-links">
+      <a href="#">Bosh sahifa</a>
+      <a href="#">Kurslar</a>
+      <a href="#">Biz haqimizda</a>
+      <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">Tungi rejim</button>
+      <span id="navUserArea">
+        <a href="#" class="admin-btn" id="adminNavBtn" onclick="openAdmin(event)">Admin</a>
+      </span>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Online Kurslar Katalogi</h1>
+    <p>O'zingizga mos kursni toping va bilimingizni oshiring. Bepul va sifatli ta'lim.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterCourses('all', this)">Hammasi</button>
+    <button class="filter-btn" onclick="filterCourses('IT', this)">IT</button>
+    <button class="filter-btn" onclick="filterCourses('Biznes', this)">Biznes</button>
+    <button class="filter-btn" onclick="filterCourses('Til', this)">Tillar</button>
+    <button class="filter-btn" onclick="filterCourses('Dizayn', this)">Dizayn</button>
+    <button class="filter-btn" onclick="filterCourses('Fan', this)">Fan</button>
+  </div>
+
+  <div class="courses-grid" id="coursesGrid"></div>
+
+  <footer>© 2026 EduUz — Barcha huquqlar himoyalangan</footer>
+
+  <!-- Registration Modal -->
+  <div class="modal-overlay" id="regModal">
+    <div class="modal" style="max-width:400px">
+      <div class="modal-header">
+        <h2 id="regCourseTitle">Kursga yozilish</h2>
+        <button class="modal-close" onclick="closeModal('regModal')">✕</button>
+      </div>
+      <div class="login-form">
+        <p style="font-size:0.85rem;color:var(--subtext);margin-bottom:16px;text-align:center">Kursni ko'rish uchun ma'lumotlaringizni kiriting</p>
+        <p class="login-error" id="regError">Ism va familiyani kiriting!</p>
+        <input type="text" id="regName" placeholder="Ismingiz" />
+        <input type="text" id="regSurname" placeholder="Familiyangiz" />
+        <button onclick="doRegister()">Davom etish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Link Modal -->
+  <div class="modal-overlay" id="videoModal">
+    <div class="modal" style="max-width:480px">
+      <div class="modal-header">
+        <h2 id="modalTitle">Kurs</h2>
+        <button class="modal-close" onclick="closeModal('videoModal')">✕</button>
+      </div>
+      <div class="modal-body" style="padding:20px">
+        <p style="color:var(--subtext);margin-bottom:14px;font-size:0.9rem" id="modalDesc"></p>
+        <p style="font-size:0.85rem;color:var(--subtext);margin-bottom:6px">Video havolasi:</p>
+        <a id="modalYoutubeLink" href="#" target="_blank" style="color:var(--accent);font-size:0.9rem;word-break:break-all"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal" style="max-width:380px">
+      <div class="modal-close" style="text-align:right;padding:10px 14px">
+        <button style="background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--subtext)"
+          onclick="closeModal('loginModal')">✕</button>
+      </div>
+      <div class="login-form">
+        <h2>Admin Kirish</h2>
+        <p class="login-error" id="loginError">Login yoki parol noto'g'ri!</p>
+        <input type="text" id="loginUser" placeholder="Login" />
+        <input type="password" id="loginPass" placeholder="Parol" />
+        <button onclick="doLogin()">Kirish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Admin Panel</h2>
+        <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
+      </div>
+      <div class="admin-panel">
+        <div class="admin-add-form">
+          <h3>Yangi kurs qo'shish</h3>
+          <input type="text" id="newTitle" placeholder="Kurs nomi" />
+          <select id="newCategory">
+            <option value="IT">IT</option>
+            <option value="Biznes">Biznes</option>
+            <option value="Til">Tillar</option>
+            <option value="Dizayn">Dizayn</option>
+            <option value="Fan">Fan</option>
+          </select>
+          <input type="text" id="newVideo" placeholder="YouTube Video ID (masalan: uTEL8Ff1Zvk)" />
+          <input type="text" id="newImage" placeholder="Rasm URL (ixtiyoriy)" />
+          <textarea id="newDesc" placeholder="Kurs haqida qisqacha..."></textarea>
+          <button onclick="addCourse()">Qo'shish</button>
+        </div>
+        <h3 style="margin-bottom:10px;font-size:0.95rem;">Mavjud kurslar</h3>
+        <div class="admin-course-list" id="adminList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./edu.js"></script>
+</body>
+
+</html>

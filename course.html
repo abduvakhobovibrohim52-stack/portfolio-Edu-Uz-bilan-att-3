@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduUz - Kurs</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card-bg: #ffffff;
+      --text: #222;
+      --subtext: #555;
+      --nav-bg: #ffffff;
+      --border: #e0e0e0;
+      --accent: #2563eb;
+      --shadow: 0 2px 8px rgba(0,0,0,0.08);
+      --input-bg: #fff;
+      --input-border: #ccc;
+    }
+    [data-theme="dark"] {
+      --bg: #0f1117;
+      --card-bg: #1a1d27;
+      --text: #e8e8e8;
+      --subtext: #aaa;
+      --nav-bg: #13161f;
+      --border: #2a2d3a;
+      --shadow: 0 2px 8px rgba(0,0,0,0.3);
+      --input-bg: #1e2130;
+      --input-border: #3a3d4a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    nav {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .nav-logo { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
+    .back-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .page-layout {
+      display: flex;
+      min-height: calc(100vh - 56px);
+    }
+
+    /* LEFT PANEL */
+    .left-panel {
+      width: 320px;
+      min-width: 320px;
+      background: var(--card-bg);
+      border-right: 1px solid var(--border);
+      padding: 28px 24px;
+    }
+    .left-panel h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .left-panel .subtitle {
+      font-size: 0.82rem;
+      color: var(--subtext);
+      margin-bottom: 20px;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--subtext);
+      margin-bottom: 4px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus { border-color: var(--accent); }
+    .submit-btn {
+      width: 100%;
+      padding: 10px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: #1d4ed8; }
+    .error-msg {
+      color: #ef4444;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    /* After registration */
+    .link-section { display: none; }
+    .link-section .link-label {
+      font-size: 0.82rem;
+      color: var(--subtext);
+      margin-bottom: 8px;
+    }
+    .link-section .youtube-link {
+      display: block;
+      color: var(--accent);
+      font-size: 0.85rem;
+      word-break: break-all;
+      margin-bottom: 20px;
+      text-decoration: underline;
+    }
+    .link-section .orqaga-btn {
+      display: inline-block;
+      padding: 8px 20px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--text);
+      cursor: pointer;
+      background: none;
+      text-decoration: none;
+    }
+    .link-section .orqaga-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .welcome-msg {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--accent);
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+
+    /* RIGHT PANEL */
+    .right-panel {
+      flex: 1;
+      padding: 32px;
+    }
+    .course-category {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .course-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    .course-img {
+      width: 100%;
+      max-width: 560px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+    .course-desc {
+      font-size: 0.95rem;
+      color: var(--subtext);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+    .not-found {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--subtext);
+    }
+    .not-found h2 { margin-bottom: 12px; }
+    .not-found a { color: var(--accent); }
+
+    @media (max-width: 640px) {
+      .page-layout { flex-direction: column; }
+      .left-panel { width: 100%; min-width: 0; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">EduUz</div>
+    <a href="index.html" class="back-btn">Orqaga</a>
+  </nav>
+
+  <div class="page-layout">
+    <!-- LEFT: Registration / Link -->
+    <div class="left-panel" id="leftPanel">
+      <h2>Kursga yozilish</h2>
+      <p class="subtitle">Ma'lumotlaringizni kiriting</p>
+
+      <!-- Registration form -->
+      <div id="regForm">
+        <p class="error-msg" id="regError">Ism va familiyani kiriting!</p>
+        <div class="form-group">
+          <label>Ismingiz</label>
+          <input type="text" id="regName" placeholder="Masalan: Jasur" />
+        </div>
+        <div class="form-group">
+          <label>Familiyangiz</label>
+          <input type="text" id="regSurname" placeholder="Masalan: Toshmatov" />
+        </div>
+        <button class="submit-btn" onclick="doRegister()">Davom etish</button>
+      </div>
+
+      <!-- After registration -->
+      <div class="link-section" id="linkSection">
+        <p class="welcome-msg" id="welcomeMsg"></p>
+        <hr class="divider">
+        <p class="link-label">Video havolasi:</p>
+        <a class="youtube-link" id="youtubeLink" href="#" target="_blank"></a>
+        <a href="index.html" class="orqaga-btn">Orqaga</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Course info -->
+    <div class="right-panel" id="rightPanel">
+      <div id="courseContent" class="not-found">
+        <p>Yuklanmoqda...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Same default courses as index.html
+    const defaultCourses = [
+      { id: 1, title: "CS50: Kompyuter fanlari asoslari", category: "IT", video: "8mAITcNt710", image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80", desc: "Harvard universiteti CS50 kursi — dasturlashga kirish. C, Python, SQL va web asoslari o'rgatiladi." },
+      { id: 2, title: "CS50: Python dasturlash", category: "IT", video: "nLRL_NcnK-4", image: "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=600&q=80", desc: "Harvard CS50P — Python dasturlash tili bo'yicha chuqur kurs. Funksiyalar, fayllar va kutubxonalar." },
+      { id: 3, title: "CS50: Veb dasturlash", category: "IT", video: "x5trGVMKTdY", image: "https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80", desc: "Harvard CS50W — Django, JavaScript, React va Git yordamida zamonaviy veb ilovalar yaratish." },
+      { id: 4, title: "CS50: Sun'iy intellekt", category: "IT", video: "5NgNicANyqM", image: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80", desc: "Harvard CS50AI — Mashina o'rganish, neyron tarmoqlar va zamonaviy AI texnologiyalari asoslari." },
+      { id: 5, title: "JavaScript: Noldan Professional", category: "IT", video: "PkZNo7MFNFg", image: "https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=600&q=80", desc: "JavaScript dasturlash tilini noldan o'rganish. DOM, funksiyalar, ES6+ va amaliy loyihalar." },
+      { id: 6, title: "Git va GitHub asoslari", category: "IT", video: "RGOj5yH7evk", image: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=600&q=80", desc: "Versiyalarni boshqarish tizimi Git va GitHub platformasini o'rganish. Jamoa bilan ishlash." },
+      { id: 7, title: "Linux asoslari", category: "IT", video: "ROjZy1iba8s", image: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=600&q=80", desc: "Linux operatsion tizimini o'rganish. Terminal buyruqlari, fayllar va tizim boshqaruvi." },
+      { id: 8, title: "SQL va Ma'lumotlar bazasi", category: "IT", video: "HXV3zeQKqGY", image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=600&q=80", desc: "SQL so'rovlari, jadvallar va ma'lumotlar bazasini boshqarish. MySQL va PostgreSQL bilan ishlash." },
+      { id: 9, title: "Biznes asoslari", category: "Biznes", video: "iMjnLN6Jxr8", image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80", desc: "Biznes yuritish, marketing va moliyaviy rejalashtirish bo'yicha amaliy kurs. Yangi tadbirkorlar uchun." },
+      { id: 10, title: "Marketing: Raqamli marketing", category: "Biznes", video: "bixR82ve4Io", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80", desc: "SEO, SMM, Google Ads va email marketing bo'yicha to'liq kurs. Onlayn biznesingizni o'stirish uchun." },
+      { id: 11, title: "Moliyaviy savodxonlik", category: "Biznes", video: "p7HKvqRI_Bo", image: "https://images.unsplash.com/photo-1579532537598-459ecdaf39cc?w=600&q=80", desc: "Shaxsiy moliyani boshqarish, investitsiya va tejash bo'yicha amaliy bilimlar." },
+      { id: 12, title: "Startap yaratish", category: "Biznes", video: "AnYwhat86wY", image: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600&q=80", desc: "Startap g'oyasini biznesga aylantirish. Biznes model, MVP va investorlar bilan ishlash." },
+      { id: 13, title: "Ingliz tili: A1 dan C1 gacha", category: "Til", video: "sTABQHxCnRY", image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80", desc: "Ingliz tilini bosqichma-bosqich o'rganish. Grammatika, so'zlashuv va tinglab tushunish mashqlari." },
+      { id: 14, title: "Nemis tili asoslari", category: "Til", video: "tz8pzAGiNtg", image: "https://images.unsplash.com/photo-1467537356824-83c5f5dde721?w=600&q=80", desc: "Nemis tilini noldan o'rganish. Alifbo, asosiy so'z boyligini rivojlantirish va grammatika." },
+      { id: 15, title: "Rus tili kursi", category: "Til", video: "qk_8Hy6kFN0", image: "https://images.unsplash.com/photo-1512236258-d9f1e5e67843?w=600&q=80", desc: "Rus tilini o'rganish. Kirill alifbosi, asosiy grammatika va kundalik muloqot iboralari." },
+      { id: 16, title: "UI/UX Dizayn asoslari", category: "Dizayn", video: "c9Wg6Cb_YlU", image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80", desc: "Figma yordamida foydalanuvchi interfeyslarini loyihalash. Ranglar, tipografiya va prototiplash." },
+      { id: 17, title: "Grafik dizayn — Photoshop", category: "Dizayn", video: "IyR_uYsbekU", image: "https://images.unsplash.com/photo-1572044162444-ad60f128bdea?w=600&q=80", desc: "Adobe Photoshop dasturini o'rganish. Rasmlarni tahrirlash, poster va banner yaratish." },
+      { id: 18, title: "Logo dizayn asoslari", category: "Dizayn", video: "l-S2Y3SF3jM", image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&q=80", desc: "Illustrator va Figma yordamida professional logolar yaratish. Brending va vizual identitet." },
+      { id: 19, title: "Fizika: Mexanika", category: "Fan", video: "ZM8ECpBuQYE", image: "https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?w=600&q=80", desc: "Fizika qonunlari, harakat va kuch. MIT OCW fizika kursi asosida tayyorlangan video darslar." },
+      { id: 20, title: "Biologiya: Genetika", category: "Fan", video: "CBezq1fFUEA", image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80", desc: "DNK, genlar va irsiyat qonunlari. Zamonaviy genetika fani va uning tibbiyotdagi ahamiyati." },
+      { id: 21, title: "Kimyo asoslari", category: "Fan", video: "bka20Q9TN6M", image: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&q=80", desc: "Kimyoviy elementlar, reaksiyalar va moddalar. Maktab va universitet kimyo kursi." },
+      { id: 22, title: "Matematika: Algebra", category: "Fan", video: "NybHckSEQBI", image: "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=600&q=80", desc: "Algebra asoslari, tenglamalar va funksiyalar. Khan Academy algebra kursi o'zbek tilida." }
+    ];
+
+    // Get course id from URL
+    const params = new URLSearchParams(window.location.search);
+    const courseId = parseInt(params.get('id'));
+    const stored = JSON.parse(localStorage.getItem('eduuz_courses') || 'null');
+    const allCourses = (stored && stored.length >= defaultCourses.length) ? stored : defaultCourses;
+    const course = allCourses.find(c => c.id === courseId);
+
+    if (course) {
+      document.title = course.title + ' - EduUz';
+      document.getElementById('courseContent').innerHTML = `
+        <div class="course-category">${course.category}</div>
+        <h1 class="course-title">${course.title}</h1>
+        <img class="course-img" src="${course.image || ''}" alt="${course.title}"
+          onerror="this.style.display='none'">
+        <p class="course-desc">${course.desc}</p>
+      `;
+    } else {
+      document.getElementById('courseContent').innerHTML = `
+        <h2>Kurs topilmadi</h2>
+        <p><a href="index.html">Bosh sahifaga qaytish</a></p>
+      `;
+    }
+
+    function doRegister() {
+      const name = document.getElementById('regName').value.trim();
+      const surname = document.getElementById('regSurname').value.trim();
+      if (!name || !surname) {
+        document.getElementById('regError').style.display = 'block';
+        return;
+      }
+      // Save to localStorage
+      localStorage.setItem('eduuz_user', JSON.stringify({ name, surname }));
+
+      // Show link section
+      document.getElementById('regForm').style.display = 'none';
+      document.getElementById('regError').style.display = 'none';
+      const linkSection = document.getElementById('linkSection');
+      linkSection.style.display = 'block';
+      document.getElementById('welcomeMsg').textContent = name + ' ' + surname + ', xush kelibsiz!';
+
+      if (course) {
+        const link = 'https://www.youtube.com/watch?v=' + course.video;
+        document.getElementById('youtubeLink').href = link;
+        document.getElementById('youtubeLink').textContent = link;
+      }
+    }
+  </script>
+</body>
+</html>

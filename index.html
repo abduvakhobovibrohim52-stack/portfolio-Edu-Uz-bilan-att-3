@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dev Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+</head>
+<body>
+ 
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+ 
+<!-- ───── THEME TOGGLE ───── -->
+<button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
+  <span id="themeIcon">🌙</span>
+  <span id="themeLbl">Night</span>
+</button>
+ 
+<!-- ══════════════════════════════════════
+     HOME
+══════════════════════════════════════ -->
+<div class="view active" id="home">
+ 
+  <!-- Avatar -->
+  <div class="avatar-ring">
+    <div class="avatar-inner">
+      <!-- Default person icon (like Instagram) -->
+      <svg viewBox="0 0 58 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="29" cy="22" r="11" fill="rgba(255,255,255,0.25)"/>
+        <path d="M8 52c0-11.046 9.402-20 21-20s21 8.954 21 20" stroke="rgba(255,255,255,0.25)" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+ 
+  <div class="profile-name">Abduvakhobov Ibrokhim</div>
+  <div class="profile-bio">
+    Full-stack developer passionate about building clean,
+    modern web experiences with great attention to detail.
+  </div>
+ 
+  <div class="profile-tags">
+    <span class="tag">JavaScript</span>
+    <span class="tag">HTML/CSS</span>
+    <span class="tag">Node.js</span>
+    <span class="tag">React</span>
+    <span class="tag">UI/UX</span>
+  </div>
+ 
+  <!-- App buttons -->
+  <div class="apps-grid">
+ 
+    <button class="app-btn" style="--c1:#43e97b;--c2:#38f9d7" onclick="openView('todo')">
+      <div class="app-icon" style="background:linear-gradient(135deg,#43e97b22,#38f9d722)">✅</div>
+      <div class="app-text">
+        <div class="app-title">To Do App</div>
+        <div class="app-desc">Manage your tasks &amp; stay productive</div>
+      </div>
+      <div class="app-arrow">→</div>
+    </button>
+ 
+    <button class="app-btn" style="--c1:#6c63ff;--c2:#ff6584" onclick="openView('contacts')">
+      <div class="app-icon" style="background:linear-gradient(135deg,#6c63ff22,#ff658422)">📱</div>
+      <div class="app-text">
+        <div class="app-title">Contact List</div>
+        <div class="app-desc">Store &amp; search your contacts</div>
+      </div>
+      <div class="app-arrow">→</div>
+    </button>
+ 
+    <button class="app-btn" style="--c1:#7c6dfa;--c2:#fa6d9a" onclick="openView('calc')">
+      <div class="app-icon" style="background:linear-gradient(135deg,#7c6dfa22,#fa6d9a22)">🧮</div>
+      <div class="app-text">
+        <div class="app-title">Calc Pro</div>
+        <div class="app-desc">Smart calculator with history</div>
+      </div>
+      <div class="app-arrow">→</div>
+    </button>
+ 
+    <button class="app-btn" style="--c1:#ff4dff;--c2:#00e5ff" onclick="openView('game')">
+      <div class="app-icon" style="background:linear-gradient(135deg,#ff4dff22,#00e5ff22)">✊</div>
+      <div class="app-text">
+        <div class="app-title">Rock · Paper · Scissors</div>
+        <div class="app-desc">Play vs the bot &amp; track your score</div>
+      </div>
+      <div class="app-arrow">→</div>
+    </button>
+
+    <button class="app-btn" style="--c1:#2563eb;--c2:#38bdf8" onclick="window.location.href='eduuz.html'">
+  <div class="app-icon" style="background:linear-gradient(135deg,#2563eb22,#38bdf822)">🎓</div>
+  <div class="app-text">
+    <div class="app-title">EduUz Courses</div>
+    <div class="app-desc">Online course platform with admin panel & dark mode</div>
+  </div>
+  <div class="app-arrow">→</div>
+</button>
+ 
+  </div>
+ 
+ 
+ 
+</div>
+ 
+<!-- ══════════════════════════════════════
+     TODO
+══════════════════════════════════════ -->
+<div class="view app-view" id="todo">
+  <div class="app-topbar">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <div style="font-size:20px">✅</div>
+    <div class="topbar-title">To Do App</div>
+  </div>
+  <div class="app-content">
+    <div class="todo-wrap">
+      <div class="todo-header">
+        <h2>My Tasks</h2>
+        <p id="todo-stats">0 tasks · 0 done</p>
+      </div>
+ 
+      <div class="todo-input-row">
+        <input class="todo-input" id="todoInput" placeholder="Add a new task…" onkeydown="if(event.key==='Enter')todoAdd()"/>
+        <button class="todo-add-btn" onclick="todoAdd()">+</button>
+      </div>
+ 
+      <div class="todo-filters">
+        <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+        <button class="filter-btn" onclick="setFilter('active',this)">Active</button>
+        <button class="filter-btn" onclick="setFilter('done',this)">Done</button>
+      </div>
+ 
+      <div class="todo-list" id="todoList"></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════════════════════════════
+     CONTACTS
+══════════════════════════════════════ -->
+<div class="view app-view" id="contacts">
+  <div class="app-topbar">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <div style="font-size:20px">📱</div>
+    <div class="topbar-title">Contact List</div>
+  </div>
+  <div class="app-content">
+    <div class="contacts-wrap">
+ 
+      <div class="c-form-card">
+        <div class="c-form-title">✦ Add Contact</div>
+        <div class="c-form-row">
+          <div class="c-input-group">
+            <label>Full Name</label>
+            <div class="c-input-wrap">
+              <span class="c-prefix">👤</span>
+              <input type="text" id="cName" placeholder="John Doe"/>
+            </div>
+          </div>
+          <div class="c-input-group">
+            <label>Phone</label>
+            <div class="c-input-wrap">
+              <span class="c-prefix">📞</span>
+              <input type="tel" id="cPhone" placeholder="+1 234 567 8900"/>
+            </div>
+          </div>
+        </div>
+        <button class="c-add-btn" onclick="cAdd()">+ Add Contact</button>
+      </div>
+ 
+      <div class="c-search-wrap">
+        <span class="c-search-icon">🔍</span>
+        <input class="c-search" id="cSearch" placeholder="Search by name or phone…" oninput="cRender()"/>
+      </div>
+ 
+      <div class="c-counter" id="cCounter">0 contacts</div>
+      <div class="c-list" id="cList"></div>
+ 
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════════════════════════════
+     CALC
+══════════════════════════════════════ -->
+<div class="view app-view" id="calc">
+  <div class="app-topbar">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <div style="font-size:20px">🧮</div>
+    <div class="topbar-title">Calc Pro</div>
+  </div>
+  <div class="app-content">
+    <div class="calc-wrap">
+      <div class="calc-card">
+        <div class="calc-display" id="calcDisp">
+          <div class="calc-expr" id="calcExpr"></div>
+          <div class="calc-main" id="calcMain">0</div>
+        </div>
+        <div class="calc-keys">
+          <button class="ckey clr"  onclick="ckey('C',this)">CLR</button>
+          <button class="ckey op"   onclick="ckey('+/-',this)">+/−</button>
+          <button class="ckey op"   onclick="ckey('%',this)">%</button>
+          <button class="ckey op"   onclick="ckey('/',this)">÷</button>
+ 
+          <button class="ckey"      onclick="ckey('7',this)">7</button>
+          <button class="ckey"      onclick="ckey('8',this)">8</button>
+          <button class="ckey"      onclick="ckey('9',this)">9</button>
+          <button class="ckey op"   onclick="ckey('*',this)">×</button>
+ 
+          <button class="ckey"      onclick="ckey('4',this)">4</button>
+          <button class="ckey"      onclick="ckey('5',this)">5</button>
+          <button class="ckey"      onclick="ckey('6',this)">6</button>
+          <button class="ckey op"   onclick="ckey('-',this)">−</button>
+ 
+          <button class="ckey"      onclick="ckey('1',this)">1</button>
+          <button class="ckey"      onclick="ckey('2',this)">2</button>
+          <button class="ckey"      onclick="ckey('3',this)">3</button>
+          <button class="ckey op"   onclick="ckey('+',this)">+</button>
+ 
+          <button class="ckey zero" onclick="ckey('0',this)">0</button>
+          <button class="ckey"      onclick="ckey('.',this)">.</button>
+          <button class="ckey eq"   onclick="ckey('=',this)">=</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════════════════════════════
+     GAME: Rock · Paper · Scissors
+══════════════════════════════════════ -->
+<div class="view app-view" id="game">
+  <div class="app-topbar">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <div style="font-size:20px">✊</div>
+    <div class="topbar-title">Rock · Paper · Scissors</div>
+  </div>
+  <div class="app-content">
+    <div class="game-wrap">
+      <div class="game-scoreboard">
+        <div class="gscore-box player">
+          <div class="gscore-label">👤 You</div>
+          <div class="gscore-num" id="score-player">0</div>
+        </div>
+        <div class="gscore-sep">:</div>
+        <div class="gscore-box bot">
+          <div class="gscore-label">🤖 Bot</div>
+          <div class="gscore-num" id="score-bot">0</div>
+        </div>
+      </div>
+ 
+      <div class="game-arena">
+        <div class="gfighter player">
+          <div class="gfighter-label">👤 You</div>
+          <div class="ghand-wrap" id="player-wrap">✊</div>
+        </div>
+        <div class="gvs-block">
+          <div class="gvs-text">VS</div>
+          <div class="gresult-badge" id="result-badge"></div>
+        </div>
+        <div class="gfighter bot">
+          <div class="gfighter-label">🤖 Bot</div>
+          <div class="ghand-wrap" id="bot-wrap">✊</div>
+        </div>
+      </div>
+ 
+      <div class="game-choices">
+        <button class="gchoice-btn" data-choice="rock">
+          <div class="gchoice-emoji">✊</div>
+          <span>Rock</span>
+        </button>
+        <button class="gchoice-btn" data-choice="paper">
+          <div class="gchoice-emoji">🖐️</div>
+          <span>Paper</span>
+        </button>
+        <button class="gchoice-btn" data-choice="scissors">
+          <div class="gchoice-emoji">✌️</div>
+          <span>Scissors</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- TOAST -->
+
+<script src="script.js"></script>
+</body>
+</html>
